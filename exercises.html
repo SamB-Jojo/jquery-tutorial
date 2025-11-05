@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Practice Exercises</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        .exercise {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        .instructions {
+            background: #e3f2fd;
+            padding: 15px;
+            border-left: 4px solid #2196F3;
+            margin: 15px 0;
+        }
+        .code-area {
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            min-height: 100px;
+        }
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #5568d3;
+        }
+        .demo-box {
+            min-height: 50px;
+            padding: 15px;
+            background: #fff;
+            border: 2px dashed #ddd;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        .solution {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            display: none;
+        }
+        .solution-toggle {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px 0;
+        }
+        .hint {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            display: none;
+        }
+        .hint-toggle {
+            background: #ffc107;
+            color: #333;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px 0;
+        }
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>jQuery Practice Exercises</h1>
+            <p>Practice these exercises to prepare for your interview</p>
+        </header>
+
+        <!-- Exercise 1 -->
+        <div class="exercise">
+            <h2>Exercise 1: Basic Selectors and DOM Manipulation</h2>
+            <div class="instructions">
+                <p><strong>Task:</strong> Change the text color of the paragraph below to red and add a border when the button is clicked.</p>
+            </div>
+            <div id="ex1-demo" class="demo-box">
+                <p id="ex1-paragraph">This is a paragraph that needs styling.</p>
+            </div>
+            <button onclick="testExercise1()">Test Solution</button>
+            <button class="hint-toggle" onclick="toggleHint('ex1')">Show Hint</button>
+            <button class="solution-toggle" onclick="toggleSolution('ex1')">Show Solution</button>
+            
+            <div id="ex1-hint" class="hint">
+                <p>Use <code>$('#ex1-paragraph')</code> to select the paragraph, then use <code>.css()</code> to change the color and border.</p>
+            </div>
+            
+            <div id="ex1-solution" class="solution">
+                <pre>$('#ex1-paragraph').css({
+    'color': 'red',
+    'border': '2px solid black'
+});</pre>
+            </div>
+        </div>
+
+        <!-- Exercise 2 -->
+        <div class="exercise">
+            <h2>Exercise 2: Adding and Removing Elements</h2>
+            <div class="instructions">
+                <p><strong>Task:</strong> Add a new list item when "Add Item" is clicked, and remove the last item when "Remove Item" is clicked.</p>
+            </div>
+            <div id="ex2-demo" class="demo-box">
+                <ul id="ex2-list">
+                    <li>Item 1</li>
+                    <li>Item 2</li>
+                </ul>
+            </div>
+            <button onclick="testExercise2Add()">Add Item</button>
+            <button onclick="testExercise2Remove()">Remove Item</button>
+            <button class="hint-toggle" onclick="toggleHint('ex2')">Show Hint</button>
+            <button class="solution-toggle" onclick="toggleSolution('ex2')">Show Solution</button>
+            
+            <div id="ex2-hint" class="hint">
+                <p>Use <code>.append()</code> to add items and <code>.last().remove()</code> to remove the last item.</p>
+            </div>
+            
+            <div id="ex2-solution" class="solution">
+                <pre>// Add item
+$('#ex2-list').append('&lt;li&gt;New Item&lt;/li&gt;');
+
+// Remove last item
+$('#ex2-list li').last().remove();</pre>
+            </div>
+        </div>
+
+        <!-- Exercise 3 -->
+        <div class="exercise">
+            <h2>Exercise 3: Event Handling</h2>
+            <div class="instructions">
+                <p><strong>Task:</strong> When the input field changes, display the value in the paragraph below. Also add a click handler to the button that alerts "Button clicked!".</p>
+            </div>
+            <div id="ex3-demo" class="demo-box">
+                <input type="text" id="ex3-input" placeholder="Type something...">
+                <p id="ex3-output">Output will appear here</p>
+                <button id="ex3-button">Click Me</button>
+            </div>
+            <button onclick="testExercise3()">Test Solution</button>
+            <button class="hint-toggle" onclick="toggleHint('ex3')">Show Hint</button>
+            <button class="solution-toggle" onclick="toggleSolution('ex3')">Show Solution</button>
+            
+            <div id="ex3-hint" class="hint">
+                <p>Use <code>.on('input')</code> for the input field and <code>.click()</code> or <code>.on('click')</code> for the button. Use <code>.val()</code> to get input value and <code>.text()</code> to set paragraph text.</p>
+            </div>
+            
+            <div id="ex3-solution" class="solution">
+                <pre>// Input change handler
+$('#ex3-input').on('input', function() {
+    var value = $(this).val();
+    $('#ex3-output').text(value);
+});
+
+// Button click handler
+$('#ex3-button').click(function() {
+    alert('Button clicked!');
+});</pre>
+            </div>
+        </div>
+
+        <!-- Exercise 4 -->
+        <div class="exercise">
+            <h2>Exercise 4: Event Delegation</h2>
+            <div class="instructions">
+                <p><strong>Task:</strong> Use event delegation to handle clicks on dynamically added buttons. When a button is clicked, change its background color to yellow.</p>
+            </div>
+            <div id="ex4-demo" class="demo-box">
+                <div id="ex4-container">
+                    <button class="ex4-btn">Button 1</button>
+                    <button class="ex4-btn">Button 2</button>
+                </div>
+                <button onclick="$('#ex4-container').append('<button class=\"ex4-btn\">New Button</button>')">Add New Button</button>
+            </div>
+            <button onclick="testExercise4()">Test Solution</button>
+            <button class="hint-toggle" onclick="toggleHint('ex4')">Show Hint</button>
+            <button class="solution-toggle" onclick="toggleSolution('ex4')">Show Solution</button>
+            
+            <div id="ex4-hint" class="hint">
+                <p>Use <code>$(document).on('click', '.ex4-btn', function() { ... })</code> for event delegation. This will work for buttons added later.</p>
+            </div>
+            
+            <div id="ex4-solution" class="solution">
+                <pre>// Event delegation for dynamic buttons
+$(document).on('click', '.ex4-btn', function() {
+    $(this).css('background-color', 'yellow');
+});</pre>
+            </div>
+        </div>
+
+        <!-- Exercise 5 -->
+        <div class="exercise">
+            <h2>Exercise 5: Toggle Class</h2>
+            <div class="instructions">
+                <p><strong>Task:</strong> Toggle the 'active' class on the div when the button is clicked. The 'active' class should make the div have a red background.</p>
+            </div>
+            <div id="ex5-demo" class="demo-box">
+                <div id="ex5-div" style="padding: 20px; background: #e3f2fd;">Click button to toggle class</div>
+                <button id="ex5-button">Toggle Class</button>
+            </div>
+            <style>
+                #ex5-div.active {
+                    background-color: red !important;
+                    color: white;
+                }
+            </style>
+            <button onclick="testExercise5()">Test Solution</button>
+            <button class="hint-toggle" onclick="toggleHint('ex5')">Show Hint</button>
+            <button class="solution-toggle" onclick="toggleSolution('ex5')">Show Solution</button>
+            
+            <div id="ex5-hint" class="hint">
+                <p>Use <code>.toggleClass('active')</code> to toggle the class on click.</p>
+            </div>
+            
+            <div id="ex5-solution" class="solution">
+                <pre>$('#ex5-button').click(function() {
+    $('#ex5-div').toggleClass('active');
+});</pre>
+            </div>
+        </div>
+
+        <!-- Exercise 6 -->
+        <div class="exercise">
+            <h2>Exercise 6: Animation</h2>
+            <div class="instructions">
+                <p><strong>Task:</strong> Animate the div to fade out when "Fade Out" is clicked, and fade in when "Fade In" is clicked.</p>
+            </div>
+            <div id="ex6-demo" class="demo-box">
+                <div id="ex6-div" style="width: 100px; height: 100px; background: #667eea; margin: 20px 0;"></div>
+                <button id="ex6-fadeout">Fade Out</button>
+                <button id="ex6-fadein">Fade In</button>
+            </div>
+            <button onclick="testExercise6()">Test Solution</button>
+            <button class="hint-toggle" onclick="toggleHint('ex6')">Show Hint</button>
+            <button class="solution-toggle" onclick="toggleSolution('ex6')">Show Solution</button>
+            
+            <div id="ex6-hint" class="hint">
+                <p>Use <code>.fadeOut()</code> and <code>.fadeIn()</code> methods with optional duration parameter.</p>
+            </div>
+            
+            <div id="ex6-solution" class="solution">
+                <pre>$('#ex6-fadeout').click(function() {
+    $('#ex6-div').fadeOut(500);
+});
+
+$('#ex6-fadein').click(function() {
+    $('#ex6-div').fadeIn(500);
+});</pre>
+            </div>
+        </div>
+
+        <!-- Exercise 7 -->
+        <div class="exercise">
+            <h2>Exercise 7: DOM Traversal</h2>
+            <div class="instructions">
+                <p><strong>Task:</strong> Find the parent of the button, then find all its siblings, and change their text color to blue.</p>
+            </div>
+            <div id="ex7-demo" class="demo-box">
+                <div id="ex7-parent">
+                    <p>Sibling 1</p>
+                    <button id="ex7-button">Click Me</button>
+                    <p>Sibling 2</p>
+                    <span>Sibling 3</span>
+                </div>
+            </div>
+            <button onclick="testExercise7()">Test Solution</button>
+            <button class="hint-toggle" onclick="toggleHint('ex7')">Show Hint</button>
+            <button class="solution-toggle" onclick="toggleSolution('ex7')">Show Solution</button>
+            
+            <div id="ex7-hint" class="hint">
+                <p>Use <code>.parent()</code> to get the parent, then <code>.siblings()</code> to get siblings, and <code>.css()</code> to change color.</p>
+            </div>
+            
+            <div id="ex7-solution" class="solution">
+                <pre>$('#ex7-button').parent().siblings().css('color', 'blue');
+
+// Or more directly
+$('#ex7-button').siblings().css('color', 'blue');</pre>
+            </div>
+        </div>
+
+        <!-- Exercise 8 -->
+        <div class="exercise">
+            <h2>Exercise 8: AJAX Request</h2>
+            <div class="instructions">
+                <p><strong>Task:</strong> Make a GET request to a JSON API and display the result. Handle errors gracefully.</p>
+            </div>
+            <div id="ex8-demo" class="demo-box">
+                <p id="ex8-result">Result will appear here</p>
+                <button id="ex8-button">Load Data</button>
+            </div>
+            <button onclick="testExercise8()">Test Solution</button>
+            <button class="hint-toggle" onclick="toggleHint('ex8')">Show Hint</button>
+            <button class="solution-toggle" onclick="toggleSolution('ex8')">Show Solution</button>
+            
+            <div id="ex8-hint" class="hint">
+                <p>Use <code>$.get()</code> or <code>$.ajax()</code> to make the request. Use <code>.done()</code> and <code>.fail()</code> for success and error handling.</p>
+            </div>
+            
+            <div id="ex8-solution" class="solution">
+                <pre>$('#ex8-button').click(function() {
+    $.get('https://jsonplaceholder.typicode.com/posts/1')
+        .done(function(data) {
+            $('#ex8-result').text('Title: ' + data.title);
+        })
+        .fail(function() {
+            $('#ex8-result').text('Error loading data');
+        });
+});</pre>
+            </div>
+        </div>
+
+        <!-- Exercise 9 -->
+        <div class="exercise">
+            <h2>Exercise 9: Chaining Methods</h2>
+            <div class="instructions">
+                <p><strong>Task:</strong> Chain jQuery methods to: add a class, change text, and fade in the element.</p>
+            </div>
+            <div id="ex9-demo" class="demo-box">
+                <div id="ex9-div" style="display: none; padding: 20px; background: #e3f2fd;">Original Text</div>
+                <button onclick="testExercise9()">Test Solution</button>
+            </div>
+            <button class="hint-toggle" onclick="toggleHint('ex9')">Show Hint</button>
+            <button class="solution-toggle" onclick="toggleSolution('ex9')">Show Solution</button>
+            
+            <div id="ex9-hint" class="hint">
+                <p>jQuery methods return the jQuery object, so you can chain them: <code>$('#element').method1().method2().method3()</code></p>
+            </div>
+            
+            <div id="ex9-solution" class="solution">
+                <pre>$('#ex9-div')
+    .addClass('active')
+    .text('New Text')
+    .fadeIn(500);</pre>
+            </div>
+        </div>
+
+        <!-- Exercise 10 -->
+        <div class="exercise">
+            <h2>Exercise 10: Form Validation</h2>
+            <div class="instructions">
+                <p><strong>Task:</strong> Validate the email input. If it's empty or doesn't contain '@', show an error message in red. Otherwise, show a success message in green.</p>
+            </div>
+            <div id="ex10-demo" class="demo-box">
+                <input type="email" id="ex10-email" placeholder="Enter email">
+                <p id="ex10-message"></p>
+                <button id="ex10-validate">Validate</button>
+            </div>
+            <button onclick="testExercise10()">Test Solution</button>
+            <button class="hint-toggle" onclick="toggleHint('ex10')">Show Hint</button>
+            <button class="solution-toggle" onclick="toggleSolution('ex10')">Show Solution</button>
+            
+            <div id="ex10-hint" class="hint">
+                <p>Use <code>.val()</code> to get the input value, check if it's empty or doesn't contain '@', then use <code>.text()</code> and <code>.css()</code> to display the message.</p>
+            </div>
+            
+            <div id="ex10-solution" class="solution">
+                <pre>$('#ex10-validate').click(function() {
+    var email = $('#ex10-email').val();
+    var $message = $('#ex10-message');
+    
+    if (email === '' || email.indexOf('@') === -1) {
+        $message.text('Invalid email!').css('color', 'red');
+    } else {
+        $message.text('Valid email!').css('color', 'green');
+    }
+});</pre>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Utility functions
+        function toggleHint(exerciseId) {
+            $('#' + exerciseId + '-hint').toggle();
+        }
+
+        function toggleSolution(exerciseId) {
+            $('#' + exerciseId + '-solution').toggle();
+        }
+
+        // Test functions (students should implement these)
+        function testExercise1() {
+            // Students should implement this
+            alert('Implement your solution in the code editor!');
+        }
+
+        function testExercise2Add() {
+            // Students should implement this
+            alert('Implement your solution in the code editor!');
+        }
+
+        function testExercise2Remove() {
+            // Students should implement this
+            alert('Implement your solution in the code editor!');
+        }
+
+        function testExercise3() {
+            // Students should implement this
+            alert('Implement your solution in the code editor!');
+        }
+
+        function testExercise4() {
+            // Students should implement this
+            alert('Implement your solution in the code editor!');
+        }
+
+        function testExercise5() {
+            // Students should implement this
+            alert('Implement your solution in the code editor!');
+        }
+
+        function testExercise6() {
+            // Students should implement this
+            alert('Implement your solution in the code editor!');
+        }
+
+        function testExercise7() {
+            // Students should implement this
+            alert('Implement your solution in the code editor!');
+        }
+
+        function testExercise8() {
+            // Students should implement this
+            alert('Implement your solution in the code editor!');
+        }
+
+        function testExercise9() {
+            // Students should implement this
+            alert('Implement your solution in the code editor!');
+        }
+
+        function testExercise10() {
+            // Students should implement this
+            alert('Implement your solution in the code editor!');
+        }
+    </script>
+</body>
+</html>
+
