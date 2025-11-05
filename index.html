@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Tutorial - Interview Preparation</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f4f4f4;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        .section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        .example-box {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #5568d3;
+        }
+        .demo-box {
+            min-height: 100px;
+            padding: 15px;
+            background: #fff;
+            border: 2px dashed #ddd;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+        .success {
+            color: #28a745;
+            font-weight: bold;
+        }
+        .error {
+            color: #dc3545;
+            font-weight: bold;
+        }
+        .practice-section {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .practice-section h3 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+        .practice-section p {
+            margin-bottom: 15px;
+            color: #856404;
+        }
+        .code-editor {
+            width: 100%;
+            min-height: 150px;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            background: #f8f9fa;
+            resize: vertical;
+            margin: 10px 0;
+        }
+        .code-editor:focus {
+            outline: none;
+            border-color: #5568d3;
+            background: #fff;
+        }
+        .run-button {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+            font-weight: bold;
+        }
+        .run-button:hover {
+            background: #218838;
+        }
+        .clear-button {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .clear-button:hover {
+            background: #c82333;
+        }
+        .output-area {
+            background: #f8f9fa;
+            border: 2px solid #ddd;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            min-height: 50px;
+            font-family: 'Courier New', monospace;
+        }
+        .practice-demo {
+            background: #fff;
+            border: 2px dashed #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            min-height: 100px;
+        }
+        .hint-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196F3;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 3px;
+            font-size: 14px;
+        }
+        .hint-toggle {
+            background: #17a2b8;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+            font-size: 13px;
+        }
+        .hint-toggle:hover {
+            background: #138496;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>jQuery Interview Preparation Tutorial</h1>
+            <p>Interactive Examples and Practice</p>
+        </header>
+
+        <!-- Section 1: Selectors -->
+        <div class="section">
+            <h2>1. jQuery Selectors</h2>
+            <p>jQuery uses CSS-style selectors to find elements. Here are the most common ones:</p>
+            
+            <div class="example-box">
+                <h3>Basic Selectors</h3>
+                <div class="demo-box">
+                    <p id="demo1">This is a paragraph with ID demo1</p>
+                    <p class="demo-class">This paragraph has class demo-class</p>
+                    <div>This is a div element</div>
+                </div>
+                <button onclick="$('#demo1').css('color', 'red')">Select by ID</button>
+                <button onclick="$('.demo-class').css('background', '#e3f2fd')">Select by Class</button>
+                <button onclick="$('div').css('border', '2px solid green')">Select by Tag</button>
+            </div>
+
+            <div class="code-block">
+<pre>$('#elementId')      // Select by ID
+$('.className')     // Select by class
+$('tagName')        // Select by tag
+$('tag.class')      // Combined selector
+$('parent > child') // Direct child
+$('parent descendant') // Descendant</pre>
+            </div>
+
+            <!-- Practice Section -->
+            <div class="practice-section">
+                <h3>💡 Practice: Selectors</h3>
+                <p><strong>Task:</strong> Write jQuery code to change the text color of the paragraph with ID "practice1" to blue and add a border to elements with class "practice-item".</p>
+                <div class="hint-box" id="hint1" style="display: none;">
+                    <strong>Hint:</strong> Use $('#practice1') to select by ID and $('.practice-item') to select by class. Use .css() to apply styles.
+                </div>
+                <button class="hint-toggle" onclick="$('#hint1').toggle()">Show/Hide Hint</button>
+                <div class="practice-demo" id="practice-demo1">
+                    <p id="practice1">This paragraph should turn blue</p>
+                    <div class="practice-item">This should get a border</div>
+                    <span class="practice-item">This should also get a border</span>
+                </div>
+                <textarea class="code-editor" id="code1" placeholder="Write your jQuery code here..."></textarea>
+                <button class="run-button" onclick="runCode('code1', 'practice-demo1')">▶ Run Code</button>
+                <button class="clear-button" onclick="clearCode('code1')">Clear Code</button>
+                <button class="clear-button" onclick="resetDemo('practice-demo1')">Reset Demo</button>
+                <div class="output-area" id="output1"></div>
+            </div>
+        </div>
+
+        <!-- Section 2: DOM Manipulation -->
+        <div class="section">
+            <h2>2. DOM Manipulation</h2>
+            <p>jQuery makes it easy to add, remove, and modify DOM elements.</p>
+            
+            <div class="example-box">
+                <h3>Add/Remove Elements</h3>
+                <div id="demo2" class="demo-box">
+                    <p>Original content</p>
+                </div>
+                <button onclick="$('#demo2').append('<p>Appended content</p>')">Append</button>
+                <button onclick="$('#demo2').prepend('<p>Prepended content</p>')">Prepend</button>
+                <button onclick="$('#demo2 p').last().remove()">Remove Last</button>
+                <button onclick="$('#demo2').html('<p>New content</p>')">Replace HTML</button>
+                <button onclick="$('#demo2').text('Plain text only')">Set Text</button>
+            </div>
+
+            <div class="code-block">
+<pre>// Adding content
+$('#element').append('&lt;div&gt;Content&lt;/div&gt;');
+$('#element').prepend('&lt;div&gt;Content&lt;/div&gt;');
+$('#element').after('&lt;div&gt;Content&lt;/div&gt;');
+$('#element').before('&lt;div&gt;Content&lt;/div&gt;');
+
+// Removing content
+$('#element').remove();
+$('#element').empty();
+$('#element').detach();
+
+// Modifying content
+$('#element').html('&lt;div&gt;New HTML&lt;/div&gt;');
+$('#element').text('Plain text');</pre>
+            </div>
+
+            <!-- Practice Section -->
+            <div class="practice-section">
+                <h3>💡 Practice: DOM Manipulation</h3>
+                <p><strong>Task:</strong> Write jQuery code to add a new list item at the end of the list when a button is clicked, and remove the last item when another button is clicked.</p>
+                <div class="hint-box" id="hint2" style="display: none;">
+                    <strong>Hint:</strong> Use .append() to add items and .last().remove() to remove the last item. You can attach click handlers with .click() or .on('click', ...).
+                </div>
+                <button class="hint-toggle" onclick="$('#hint2').toggle()">Show/Hide Hint</button>
+                <div class="practice-demo" id="practice-demo2">
+                    <ul id="practice-list">
+                        <li>Item 1</li>
+                        <li>Item 2</li>
+                    </ul>
+                    <button id="add-btn">Add Item</button>
+                    <button id="remove-btn">Remove Last Item</button>
+                </div>
+                <textarea class="code-editor" id="code2" placeholder="Write your jQuery code here..."></textarea>
+                <button class="run-button" onclick="runCode('code2', 'practice-demo2')">▶ Run Code</button>
+                <button class="clear-button" onclick="clearCode('code2')">Clear Code</button>
+                <button class="clear-button" onclick="resetDemo('practice-demo2')">Reset Demo</button>
+                <div class="output-area" id="output2"></div>
+            </div>
+        </div>
+
+        <!-- Section 3: Events -->
+        <div class="section">
+            <h2>3. Event Handling</h2>
+            <p>jQuery provides powerful event handling capabilities.</p>
+            
+            <div class="example-box">
+                <h3>Common Events</h3>
+                <div id="demo3" class="demo-box">
+                    <p>Click, hover, or type below</p>
+                    <input type="text" id="inputDemo" placeholder="Type something...">
+                    <p id="output"></p>
+                </div>
+            </div>
+
+            <div class="code-block">
+<pre>// Click event
+$('#button').click(function() {
+    alert('Button clicked!');
+});
+
+// Event delegation (for dynamic elements)
+$(document).on('click', '.dynamic-btn', function() {
+    // Handle click
+});
+
+// Multiple events
+$('#element').on('mouseenter mouseleave', function() {
+    $(this).toggleClass('hovered');
+});
+
+// Event object
+$('#element').click(function(e) {
+    e.preventDefault();
+    console.log('Event:', e.type);
+});</pre>
+            </div>
+
+            <!-- Practice Section -->
+            <div class="practice-section">
+                <h3>💡 Practice: Event Handling</h3>
+                <p><strong>Task:</strong> Write jQuery code to display the input value in the paragraph below as the user types, and add a click handler to the button that toggles a class on the output text to change its color.</p>
+                <div class="hint-box" id="hint3" style="display: none;">
+                    <strong>Hint:</strong> Use .on('input', ...) for input events and .click() for button clicks. Use .val() to get input value and .text() to set paragraph text. Use .toggleClass() on the output element to toggle a class that changes the color.
+                </div>
+                <button class="hint-toggle" onclick="$('#hint3').toggle()">Show/Hide Hint</button>
+                <div class="practice-demo" id="practice-demo3">
+                    <input type="text" id="practice-input" placeholder="Type something...">
+                    <p id="practice-output">Output will appear here</p>
+                    <button id="practice-toggle-btn">Toggle Output Class</button>
+                </div>
+                <style>
+                    #practice-output.highlighted {
+                        color: #28a745;
+                        font-weight: bold;
+                    }
+                </style>
+                <textarea class="code-editor" id="code3" placeholder="Write your jQuery code here..."></textarea>
+                <button class="run-button" onclick="runCode('code3', 'practice-demo3')">▶ Run Code</button>
+                <button class="clear-button" onclick="clearCode('code3')">Clear Code</button>
+                <button class="clear-button" onclick="resetDemo('practice-demo3')">Reset Demo</button>
+                <div class="output-area" id="output3"></div>
+            </div>
+        </div>
+
+        <!-- Section 4: AJAX -->
+        <div class="section">
+            <h2>4. AJAX Requests</h2>
+            <p>jQuery simplifies AJAX requests significantly.</p>
+            
+            <div class="example-box">
+                <h3>AJAX Examples</h3>
+                <div id="demo4" class="demo-box">
+                    <p>Click the button to load data</p>
+                </div>
+                <button onclick="loadData()">Load Data (GET)</button>
+                <button onclick="postData()">Send Data (POST)</button>
+            </div>
+
+            <div class="code-block">
+<pre>// GET request
+$.get('url', function(data) {
+    $('#result').html(data);
+});
+
+// POST request
+$.post('url', {name: 'John', age: 30}, function(response) {
+    console.log(response);
+});
+
+// Full AJAX
+$.ajax({
+    url: 'api/endpoint',
+    method: 'GET',
+    dataType: 'json',
+    success: function(data) {
+        // Handle success
+    },
+    error: function(xhr, status, error) {
+        // Handle error
+    }
+});
+
+// Modern promise-based syntax
+$.ajax({
+    url: 'api/endpoint',
+    method: 'GET'
+}).done(function(data) {
+    // Success
+}).fail(function(xhr) {
+    // Error
+});</pre>
+            </div>
+
+            <!-- Practice Section -->
+            <div class="practice-section">
+                <h3>💡 Practice: AJAX</h3>
+                <p><strong>Task:</strong> Write jQuery code to make a GET request to 'https://jsonplaceholder.typicode.com/posts/1' and display the title in the result area. Handle errors gracefully.</p>
+                <div class="hint-box" id="hint4" style="display: none;">
+                    <strong>Hint:</strong> Use $.get() or $.ajax() to make the request. Use .done() and .fail() for promise-based handling. Display the result using .text() or .html().
+                </div>
+                <button class="hint-toggle" onclick="$('#hint4').toggle()">Show/Hide Hint</button>
+                <div class="practice-demo" id="practice-demo4">
+                    <p id="practice-result">Result will appear here</p>
+                    <button id="practice-load-btn">Load Data</button>
+                </div>
+                <textarea class="code-editor" id="code4" placeholder="Write your jQuery code here..."></textarea>
+                <button class="run-button" onclick="runCode('code4', 'practice-demo4')">▶ Run Code</button>
+                <button class="clear-button" onclick="clearCode('code4')">Clear Code</button>
+                <button class="clear-button" onclick="resetDemo('practice-demo4')">Reset Demo</button>
+                <div class="output-area" id="output4"></div>
+            </div>
+        </div>
+
+        <!-- Section 5: Effects and Animation -->
+        <div class="section">
+            <h2>5. Effects and Animation</h2>
+            <p>jQuery provides built-in animation methods.</p>
+            
+            <div class="example-box">
+                <h3>Animation Demo</h3>
+                <div id="demo5" class="demo-box" style="width: 100px; height: 100px; background: #667eea; margin: 20px 0;">
+                    <div style="color: white; text-align: center; padding-top: 40px;">Box</div>
+                </div>
+                <button onclick="$('#demo5').hide()">Hide</button>
+                <button onclick="$('#demo5').show()">Show</button>
+                <button onclick="$('#demo5').fadeToggle()">Fade Toggle</button>
+                <button onclick="$('#demo5').slideToggle()">Slide Toggle</button>
+                <button onclick="$('#demo5').animate({width: '200px', height: '200px'}, 500)">Animate</button>
+            </div>
+
+            <div class="code-block">
+<pre>// Basic effects
+$('#element').hide();
+$('#element').show();
+$('#element').toggle();
+
+// Fade effects
+$('#element').fadeIn();
+$('#element').fadeOut();
+$('#element').fadeToggle();
+
+// Slide effects
+$('#element').slideUp();
+$('#element').slideDown();
+$('#element').slideToggle();
+
+// Custom animation
+$('#element').animate({
+    width: '200px',
+    opacity: 0.5
+}, 500);
+
+// Chaining
+$('#element')
+    .fadeOut(300)
+    .fadeIn(300)
+    .addClass('active');</pre>
+            </div>
+
+            <!-- Practice Section -->
+            <div class="practice-section">
+                <h3>💡 Practice: Effects and Animation</h3>
+                <p><strong>Task:</strong> Write jQuery code to fade out the box when "Fade Out" is clicked, fade in when "Fade In" is clicked, and animate it to double its size when "Animate" is clicked.</p>
+                <div class="hint-box" id="hint5" style="display: none;">
+                    <strong>Hint:</strong> Use .fadeOut(), .fadeIn(), and .animate() methods. For animation, you can use .animate({width: '200px', height: '200px'}, 500).
+                </div>
+                <button class="hint-toggle" onclick="$('#hint5').toggle()">Show/Hide Hint</button>
+                <div class="practice-demo" id="practice-demo5">
+                    <div id="practice-box" style="width: 100px; height: 100px; background: #667eea; margin: 20px 0; border-radius: 5px;"></div>
+                    <button id="fade-out-btn">Fade Out</button>
+                    <button id="fade-in-btn">Fade In</button>
+                    <button id="animate-btn">Animate</button>
+                </div>
+                <textarea class="code-editor" id="code5" placeholder="Write your jQuery code here..."></textarea>
+                <button class="run-button" onclick="runCode('code5', 'practice-demo5')">▶ Run Code</button>
+                <button class="clear-button" onclick="clearCode('code5')">Clear Code</button>
+                <button class="clear-button" onclick="resetDemo('practice-demo5')">Reset Demo</button>
+                <div class="output-area" id="output5"></div>
+            </div>
+        </div>
+
+        <!-- Section 6: Traversal -->
+        <div class="section">
+            <h2>6. DOM Traversal</h2>
+            <p>Navigate through the DOM tree efficiently.</p>
+            
+            <div class="example-box">
+                <h3>Traversal Methods</h3>
+                <div id="demo6" class="demo-box">
+                    <ul>
+                        <li>Item 1</li>
+                        <li>Item 2</li>
+                        <li>Item 3</li>
+                        <li>Item 4</li>
+                    </ul>
+                </div>
+                <button onclick="$('#demo6 li').first().css('color', 'red')">First</button>
+                <button onclick="$('#demo6 li').last().css('color', 'blue')">Last</button>
+                <button onclick="$('#demo6 li').eq(1).css('background', '#e3f2fd')">Second (eq)</button>
+                <button onclick="$('#demo6 li').parent().css('border', '2px solid green')">Parent</button>
+            </div>
+
+            <div class="code-block">
+<pre>// Filtering
+$('li').first();
+$('li').last();
+$('li').eq(2);  // Index 2
+$('li').filter('.active');
+
+// Traversing up
+$('#element').parent();
+$('#element').parents();
+$('#element').closest('.container');
+
+// Traversing down
+$('#element').children();
+$('#element').find('.child');
+
+// Traversing sideways
+$('#element').siblings();
+$('#element').next();
+$('#element').prev();</pre>
+            </div>
+
+            <!-- Practice Section -->
+            <div class="practice-section">
+                <h3>💡 Practice: DOM Traversal</h3>
+                <p><strong>Task:</strong> Write jQuery code to find the first list item, change its color to red, find all siblings of the second item and change their background to yellow, and find the parent of the list and add a border.</p>
+                <div class="hint-box" id="hint6" style="display: none;">
+                    <strong>Hint:</strong> Use .first(), .eq(1) for second item, .siblings(), and .parent() to traverse. Use .css() to apply styles.
+                </div>
+                <button class="hint-toggle" onclick="$('#hint6').toggle()">Show/Hide Hint</button>
+                <div class="practice-demo" id="practice-demo6">
+                    <div id="practice-container">
+                        <ul id="practice-ul">
+                            <li>Item 1 (should turn red)</li>
+                            <li>Item 2</li>
+                            <li>Item 3 (should get yellow background)</li>
+                            <li>Item 4 (should get yellow background)</li>
+                        </ul>
+                    </div>
+                    <button id="practice-traverse-btn">Run Traversal</button>
+                </div>
+                <textarea class="code-editor" id="code6" placeholder="Write your jQuery code here..."></textarea>
+                <button class="run-button" onclick="runCode('code6', 'practice-demo6')">▶ Run Code</button>
+                <button class="clear-button" onclick="clearCode('code6')">Clear Code</button>
+                <button class="clear-button" onclick="resetDemo('practice-demo6')">Reset Demo</button>
+                <div class="output-area" id="output6"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Event handling example
+        $(document).ready(function() {
+            // Input event
+            $('#inputDemo').on('input', function() {
+                $('#output').text('You typed: ' + $(this).val());
+            });
+
+            // Hover effect
+            $('#demo3').hover(
+                function() {
+                    $(this).css('background', '#e3f2fd');
+                },
+                function() {
+                    $(this).css('background', '#fff');
+                }
+            );
+        });
+
+        // AJAX example functions
+        function loadData() {
+            $.get('https://jsonplaceholder.typicode.com/posts/1', function(data) {
+                $('#demo4').html('<p><strong>Title:</strong> ' + data.title + '</p>');
+            }).fail(function() {
+                $('#demo4').html('<p class="error">Failed to load data (CORS or network issue)</p>');
+            });
+        }
+
+        function postData() {
+            $.post('https://jsonplaceholder.typicode.com/posts', {
+                title: 'Test Post',
+                body: 'This is a test',
+                userId: 1
+            }, function(response) {
+                $('#demo4').html('<p class="success">Data sent! ID: ' + response.id + '</p>');
+            }).fail(function() {
+                $('#demo4').html('<p class="error">Failed to send data (CORS or network issue)</p>');
+            });
+        }
+
+        // Practice Code Execution Functions
+        function runCode(codeId, demoId) {
+            var code = $('#' + codeId).val();
+            var outputId = 'output' + codeId.replace('code', '');
+            
+            try {
+                // Clear previous output
+                $('#' + outputId).html('<strong>Executing code...</strong>');
+                
+                // Execute the code
+                eval(code);
+                
+                // Show success message
+                setTimeout(function() {
+                    $('#' + outputId).html('<strong class="success">✓ Code executed successfully!</strong>');
+                }, 100);
+            } catch (error) {
+                $('#' + outputId).html('<strong class="error">✗ Error: ' + error.message + '</strong>');
+                console.error('Error executing code:', error);
+            }
+        }
+
+        function clearCode(codeId) {
+            $('#' + codeId).val('');
+            var outputId = 'output' + codeId.replace('code', '');
+            $('#' + outputId).html('');
+        }
+
+        function resetDemo(demoId) {
+            // Reset demo areas to original state
+            var originalHTML = {
+                'practice-demo1': '<p id="practice1">This paragraph should turn blue</p><div class="practice-item">This should get a border</div><span class="practice-item">This should also get a border</span>',
+                'practice-demo2': '<ul id="practice-list"><li>Item 1</li><li>Item 2</li></ul><button id="add-btn">Add Item</button><button id="remove-btn">Remove Last Item</button>',
+                'practice-demo3': '<input type="text" id="practice-input" placeholder="Type something..."><p id="practice-output">Output will appear here</p><button id="practice-toggle-btn">Toggle Output Class</button>',
+                'practice-demo4': '<p id="practice-result">Result will appear here</p><button id="practice-load-btn">Load Data</button>',
+                'practice-demo5': '<div id="practice-box" style="width: 100px; height: 100px; background: #667eea; margin: 20px 0; border-radius: 5px;"></div><button id="fade-out-btn">Fade Out</button><button id="fade-in-btn">Fade In</button><button id="animate-btn">Animate</button>',
+                'practice-demo6': '<div id="practice-container"><ul id="practice-ul"><li>Item 1 (should turn red)</li><li>Item 2</li><li>Item 3 (should get yellow background)</li><li>Item 4 (should get yellow background)</li></ul></div><button id="practice-traverse-btn">Run Traversal</button>'
+            };
+            
+            if (originalHTML[demoId]) {
+                $('#' + demoId).html(originalHTML[demoId]);
+            }
+        }
+    </script>
+</body>
+</html>
+
